@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'on-first-retry',
+    // CI always headless. Locally set any `HEADED` to run headed; omit for headless. `npx playwright test --headed` still forces headed.
+    headless: process.env.CI ? true : !process.env.HEADED,
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
